@@ -1,0 +1,59 @@
+Why you chose your approach ?? 
+
+- becz its a simple and beneficial approach 
+- as we know the most important features of any entity in image are its alignment , quality and description
+  ## ALIGNMENT :
+  - so first things first , i focused on alignment where i extract the object localization , count and area ration from image using yolo 
+  - Then i use those bounding boxes response to calculate the object orientation that will help the llm to vizualize its style or u can say the way it is represented
+
+  NUTSHELL : its like describing in a photoshoot of models the alignment details in their image is describing their pose 
+
+  ## QUALITY :
+  - the most important part to determine that a particular image is suited for a professional space or not is by finding its quality 
+  - so i define its quality using some computer vision computatio like pixel density , edge density etc 
+  - I have explicitely calculate the texture details of image as justified by the task ask .
+  - find the dominant colours to give the color complextion idea to the llm 
+
+  NUTSHELL : just measuring the object beautification 
+
+  ## DESCRIPTION : 
+  - I have used the CLIP semantic embeddings that will score the image on some quality prompts by using its pretrained data.
+
+ NOTE : what i have not used 
+ -> PADDLEOCR : because while searching for the image i found that many images do not contain text so using paddleocr would be not 
+ beneficial but it can be considered for handling edge case at times of dealing with pool of images 
+
+Limitations & improvements ??
+
+## LIMITATIONS: 
+
+- i have just written the funtional style code not incorporated the error handing ,oops stuff which can become the limitation but it 
+was just designed as a poc.
+- there should be some confidence score refinement as ,right now i am directly passing the generated signals to llm but there should be 
+some benchmark or why the generated signals should be trusted , but right now i was dealing with limited sets of data so i don't get the time to check that is the 
+genrated signals correct or they needs some normalization ,scaling etc 
+
+## IMPROVEMENTS:
+
+- we can also incorporate some more advance techniques to find the image signals in more defined and prominent manner 
+- we should add some guardrails if we are dealing with lots of images before passing it to llm as it will utilize the token effectively 
+- Write good quality code for modularity and flexibility of the system 
+
+
+How you'd productionize this
+
+- right now we are just dealing with one reasoning prompt but i will try to make it more modular means we can pass any image 
+to llm and it would give the good response we expect from them in context to that image 
+- may be used some pretrained cnn models or other initiatives to generate better image embeddings and try some more model responses
+- include the batching and parallelism support to process bunch of images 
+- do add proper guardrails, error mechanism , monitoring setup using human intervention and measure cost utilization of llm .
+
+
+EDGE CASES THAT SHOULD BE COVERED : 
+
+-well i should check on some more bunch of images to justify the llm output but due to time constraint and other commitments , i was not able 
+to do so 
+- there are chances of better instruction prompt that can be used to generate the repsonse from llm , i have just used the normal smal descriptive one to fulfil the task 
+- there should be some tuning mechnaism that can be setup in future while testing on bunch and variety of images to average out the better response from llm 
+- more modularity , flexibility should be added in this system 
+- i have only used the gpt-gros-20 b and llama -2.7- versatile model for resposne generation but more options can be tried out 
